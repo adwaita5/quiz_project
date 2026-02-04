@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Quiz</h1>
+    <form method="post">
+        {% csrf_token %}
+
+        <p>1. Capital of India?</p>
+        <input type="radio" name="q1" value="Delhi"> Delhi<br>
+        <input type="radio" name="q1" value="Mumbai"> Mumbai<br>
+
+        <p>2. Best programming language?</p>
+        <input type="radio" name="q2" value="Python"> Python<br>
+        <input type="radio" name="q2" value="Java"> Java<br>
+
+        <p>3. Language for web pages?</p>
+        <input type="radio" name="q3" value="HTML"> HTML<br>
+        <input type="radio" name="q3" value="C++"> C++<br>
+
+        <p>4. 2+2 = ?</p>
+        <input type="radio" name="q4" value="4"> 4<br>
+        <input type="radio" name="q4" value="5"> 5<br>
+
+        <p>5. Color of sky?</p>
+        <input type="radio" name="q5" value="Blue"> Blue<br>
+        <input type="radio" name="q5" value="Green"> Green<br>
+
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if score is not None %}
+        <h2>Your Score: {{ score }}/5</h2>
+    {% endif %}
+</body>
+</html>
+
+
+
